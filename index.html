@@ -3,22 +3,27 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Running Termux on Galaxy S24 Ultra — Mobile Linux Lab</title>
+  <title>Galaxy S24 Ultra — Unrooted Linux &amp; Antigravity CLI Workflow</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <div class="container">
     <header class="hero">
-      <div class="pill">Galaxy S24 Ultra • aarch64 • Termux</div>
-      <h1>Turning My S24 Ultra Into a Pocket Linux Lab</h1>
+      <div class="pill">Galaxy S24 Ultra • aarch64 • No Root</div>
+      <h1>Building &amp; Deploying from an S24 Ultra with Termux + Ubuntu + agy</h1>
       <p class="lead">
-        A clean, step-by-step write-up of how I set up Termux on my Samsung Galaxy S24 Ultra,
-        configured SSH, and turned my phone into a portable development environment.
+        The complete 4-stage workflow I used to bootstrap an unrooted arm64 Ubuntu environment
+        on a Samsung Galaxy S24 Ultra, authenticate GitHub, install Antigravity CLI (<code>agy</code>),
+        and ship this site live to GitHub Pages.
       </p>
       <div class="meta">
-        <span>Device: SM-S928B (Snapdragon 8 Gen 3)</span>
+        <span>Termux (F-Droid)</span>
         <span>•</span>
-        <span>Environment: Termux + OpenSSH + Git</span>
+        <span>proot-distro Ubuntu</span>
+        <span>•</span>
+        <span>Antigravity CLI (agy)</span>
+        <span>•</span>
+        <span>GitHub Pages</span>
       </div>
     </header>
 
@@ -26,27 +31,44 @@
       <article class="card">
         <div class="step-num">01</div>
         <div class="card-body">
-          <h2>Install Termux from F-Droid</h2>
+          <h2>Bootstrapping a Linux Userland on Galaxy S24 Ultra (No Root)</h2>
           <p>
-            The Google Play Store version of Termux is outdated and no longer receives updates.
-            I installed the latest build directly from F-Droid so package repositories and
-            modern tools work out of the box.
+            I installed the actively maintained Termux build from <strong>F-Droid</strong> rather than
+            the outdated Play Store version, bypassing Google Play's legacy target-SDK warning.
+            Then I updated Termux packages and installed <code>proot-distro</code> to run a full
+            Linux user space without touching the Android bootloader or Knox.
           </p>
+          <p>
+            Spinning up arm64 Ubuntu unlocked a root shell (<code>root@localhost:~#</code>) and native
+            <code>aarch64</code> Python 3.14.10 execution while dynamically sharing internal phone storage.
+          </p>
+          <div class="code-block">
+            <pre><code>pkg update && pkg upgrade -y
+pkg install -y proot-distro
+proot-distro install ubuntu
+proot-distro login ubuntu</code></pre>
+            <button class="copy-btn" type="button">Copy</button>
+          </div>
         </div>
       </article>
 
       <article class="card">
         <div class="step-num">02</div>
         <div class="card-body">
-          <h2>Update Packages &amp; Install Core Tools</h2>
+          <h2>Setting Up Dev Tools &amp; GitHub Authentication</h2>
           <p>
-            First thing after opening Termux: update the package lists, upgrade everything,
-            and install the essentials—<code>git</code>, <code>openssh</code>, <code>curl</code>,
-            and <code>neovim</code>.
+            Inside Ubuntu, I installed <code>curl</code>, <code>git</code>, <code>gh</code> (GitHub CLI),
+            and <code>ca-certificates</code> via <code>apt</code>.
+          </p>
+          <p>
+            When mobile browser switching disrupted the one-time device login code, I generated a
+            Personal Access Token (<code>repo</code>, <code>read:org</code>, <code>workflow</code> scopes)
+            at <code>github.com/settings/tokens</code> and authenticated <code>gh auth login</code>
+            directly with the token.
           </p>
           <div class="code-block">
-            <pre><code>pkg update && pkg upgrade -y
-pkg install -y git openssh curl neovim</code></pre>
+            <pre><code>apt update && apt install -y curl git gh ca-certificates
+gh auth login</code></pre>
             <button class="copy-btn" type="button">Copy</button>
           </div>
         </div>
@@ -55,13 +77,17 @@ pkg install -y git openssh curl neovim</code></pre>
       <article class="card">
         <div class="step-num">03</div>
         <div class="card-body">
-          <h2>Grant Storage Access</h2>
+          <h2>Installing Antigravity CLI (<code>agy</code>) &amp; Building the Project</h2>
           <p>
-            To share files between Android and Termux seamlessly, I ran the built-in storage
-            setup command and accepted the permission prompt.
+            I ran the official Antigravity CLI installer script on arm64 Linux, configured
+            <code>PATH</code> in <code>~/.bashrc</code>, and completed headless Google authentication.
+            Then I created the project workspace and launched <code>agy</code> inside it.
           </p>
           <div class="code-block">
-            <pre><code>termux-setup-storage</code></pre>
+            <pre><code>curl -fsSL https://antigravity.google/cli/install.sh | bash
+source ~/.bashrc
+mkdir -p ~/project/testing && cd ~/project/testing
+agy</code></pre>
             <button class="copy-btn" type="button">Copy</button>
           </div>
         </div>
@@ -70,34 +96,19 @@ pkg install -y git openssh curl neovim</code></pre>
       <article class="card">
         <div class="step-num">04</div>
         <div class="card-body">
-          <h2>Enable SSH for Remote Coding</h2>
+          <h2>Autonomous Code Generation, Git Push &amp; GitHub Pages Deployment</h2>
           <p>
-            Typing on a phone screen is fine for quick checks, but for real work I prefer
-            SSH-ing in from my laptop. I set a password, started <code>sshd</code> on port
-            <code>8022</code>, and grabbed my local IP.
-          </p>
-          <div class="code-block">
-            <pre><code>passwd
-sshd
-ifconfig wlan0</code></pre>
-            <button class="copy-btn" type="button">Copy</button>
-          </div>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="step-num">05</div>
-        <div class="card-body">
-          <h2>Deploy &amp; Ship Straight from Mobile</h2>
-          <p>
-            With Git and GitHub CLI configured, I can initialize repos, commit changes, and
-            publish static sites to GitHub Pages right from my S24 Ultra.
+            I prompted <code>agy</code> to scaffold the site assets (<code>index.html</code>,
+            <code>style.css</code>, <code>app.js</code>), initialized Git on branch <code>main</code>,
+            pushed the repository, and deployed it live to GitHub Pages on <code>main</code> (<code>/</code> root).
           </p>
           <div class="code-block">
             <pre><code>git init -b main
 git add .
-git commit -m "Deploy from S24 Ultra"
-git push -u origin main</code></pre>
+git commit -m "Deploy S24 Ultra Termux workflow"
+git push -u origin main
+gh api -X POST repos/mohammed-el-baraka/test-termux/pages \
+  -f build_type=legacy -f source[branch]=main -f source[path]=/</code></pre>
             <button class="copy-btn" type="button">Copy</button>
           </div>
         </div>
@@ -105,7 +116,7 @@ git push -u origin main</code></pre>
     </main>
 
     <footer class="footer">
-      <p>Built and deployed from a mobile Linux lab • Galaxy S24 Ultra</p>
+      <p>Built and deployed from a Samsung Galaxy S24 Ultra • Termux + Ubuntu + agy</p>
     </footer>
   </div>
 
