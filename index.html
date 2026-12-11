@@ -1,175 +1,320 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Galaxy S24 Ultra | Titanium &amp; Galaxy AI</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#000000" />
+  <meta name="description" content="Galaxy S24 Ultra — Titanium, Galaxy AI, 200MP camera and built-in S Pen." />
+  <title>Galaxy S24 Ultra</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div class="ambient-glow" aria-hidden="true"></div>
 
-  <header class="navbar">
-    <a href="#hero" class="brand">GALAXY <span>S24 ULTRA</span></a>
-    <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">
-      <span></span><span></span><span></span>
-    </button>
-    <nav class="nav-links">
-      <a href="#features">Galaxy AI</a>
-      <a href="#camera">200MP Camera</a>
-      <a href="#design">Titanium</a>
-      <a href="#specs">Specs</a>
-    </nav>
+  <!-- ============ Global nav ============ -->
+  <header class="gnav" id="gnav">
+    <div class="gnav-inner">
+      <a href="#top" class="gnav-logo" aria-label="Galaxy S24 Ultra">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5 15c4-1 10-5 14-9" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>
+        <span>Galaxy</span>
+      </a>
+
+      <nav class="gnav-links" id="gnav-links">
+        <a href="#highlights" data-i18n="nav.overview">Overview</a>
+        <a href="#ai" data-i18n="nav.ai">Galaxy AI</a>
+        <a href="#camera" data-i18n="nav.camera">Camera</a>
+        <a href="#performance" data-i18n="nav.performance">Performance</a>
+        <a href="#design" data-i18n="nav.design">Design</a>
+        <a href="#specs" data-i18n="nav.specs">Specs</a>
+      </nav>
+
+      <div class="gnav-actions">
+        <div class="lang" role="group" aria-label="Language">
+          <button class="lang-btn" data-lang="en">EN</button>
+          <button class="lang-btn" data-lang="fr">FR</button>
+          <button class="lang-btn lang-ar" data-lang="ar">ع</button>
+        </div>
+        <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+      </div>
+    </div>
   </header>
 
-  <main>
-    <!-- Hero Section -->
-    <section id="hero" class="hero">
-      <div class="hero-content reveal">
-        <div class="badge">Galaxy AI is here</div>
-        <h1>Galaxy S24 <span class="gradient-text">Ultra</span></h1>
-        <p class="subtitle">
-          Forged in Titanium. Powered by Snapdragon® 8 Gen 3. Engineered with a 200MP ProVisual Engine and built-in S Pen.
-        </p>
-        <div class="hero-actions">
-          <a href="#camera" class="btn btn-primary">Explore 200MP</a>
-          <a href="#specs" class="btn btn-ghost">Full Specs</a>
-        </div>
-        <div class="hero-stats">
-          <div class="stat"><strong>200MP</strong><span>Quad Telephoto</span></div>
-          <div class="stat"><strong>2,600 nits</strong><span>Peak Brightness</span></div>
-          <div class="stat"><strong>5,000mAh</strong><span>All-Day Battery</span></div>
-        </div>
-      </div>
+  <!-- ============ Product sub-nav (sticky) ============ -->
+  <div class="subnav" id="subnav">
+    <div class="subnav-inner">
+      <span class="subnav-title">Galaxy S24 Ultra</span>
+      <a href="#specs" class="pill pill-sm" data-i18n="subnav.cta">Tech Specs</a>
+    </div>
+  </div>
 
-      <div class="hero-visual reveal">
-        <div class="phone-stage">
-          <div class="ring-pulse"></div>
-          <img
-            src="https://images.samsung.com/is/image/samsung/p6pim/ps/2401/gallery/ps-galaxy-s24-s928-sm-s928bztcmec-539413217?$1164_776_PNG$"
-            alt="Samsung Galaxy S24 Ultra in Titanium"
-            class="hero-phone"
-            loading="eager"
-          />
+  <main id="top">
+
+    <!-- ============ Hero ============ -->
+    <section class="hero" id="hero">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="hero-copy">
+        <p class="eyebrow-lg">Galaxy S24 Ultra</p>
+        <h1 class="hero-title titanium-text" data-i18n-html="hero.title">Galaxy AI<br />is here.</h1>
+        <p class="hero-sub" data-i18n="hero.sub">Titanium. 200MP. Built-in S Pen. The most epic Galaxy yet.</p>
+        <div class="hero-ctas">
+          <a href="#highlights" class="pill" data-i18n="hero.cta1">Discover</a>
+          <a href="#specs" class="link-arrow" data-i18n="hero.cta2">See all specs</a>
         </div>
       </div>
-    </section>
 
-    <!-- Galaxy AI Section -->
-    <section id="features" class="section">
-      <div class="section-header reveal">
-        <span class="eyebrow">Intelligence</span>
-        <h2>Next-Gen <span class="gradient-text">Galaxy AI</span></h2>
-        <p>Search, translate, edit, and create at the speed of thought.</p>
-      </div>
-
-      <div class="cards-grid">
-        <article class="glass-card reveal">
-          <div class="card-icon">◎</div>
-          <h3>Circle to Search</h3>
-          <p>Circle anything on your screen with your finger or S Pen to get instant Google Search results without leaving your app.</p>
-        </article>
-        <article class="glass-card reveal">
-          <div class="card-icon">⇄</div>
-          <h3>Live Translate</h3>
-          <p>Real-time two-way voice and text translation right inside your phone calls and messages across 13+ languages.</p>
-        </article>
-        <article class="glass-card reveal">
-          <div class="card-icon">✦</div>
-          <h3>Generative Edit</h3>
-          <p>Move objects, fill in backgrounds, and straighten crooked shots effortlessly with on-device &amp; cloud AI.</p>
-        </article>
-        <article class="glass-card reveal">
-          <div class="card-icon">✎</div>
-          <h3>Note Assist &amp; S Pen</h3>
-          <p>Jot down messy notes with the embedded S Pen and let AI auto-format, summarize, and translate them in seconds.</p>
-        </article>
-      </div>
-    </section>
-
-    <!-- Interactive Camera & Zoom Showcase -->
-    <section id="camera" class="section">
-      <div class="section-header reveal">
-        <span class="eyebrow">ProVisual Engine</span>
-        <h2>200MP. <span class="gradient-text">Space Zoom.</span></h2>
-        <p>Tap a zoom level to preview the Quad Telephoto system in action.</p>
-      </div>
-
-      <div class="camera-showcase reveal">
-        <div class="camera-viewport">
-          <img
-            id="zoom-image"
-            src="https://upload.wikimedia.org/wikipedia/commons/8/8e/Samsung_Galaxy_S24_Ultra.jpg"
-            alt="Samsung Galaxy S24 Ultra Camera System"
-          />
-          <div class="zoom-hud">
-            <span id="zoom-label">1x Wide • 200MP</span>
-            <span class="rec-dot">● AI NIGHTGRAPHY</span>
-          </div>
-        </div>
-
-        <div class="zoom-controls" role="group" aria-label="Camera zoom levels">
-          <button class="zoom-btn active" data-scale="1" data-label="1x Wide • 200MP">1x</button>
-          <button class="zoom-btn" data-scale="1.25" data-label="3x Optical Telephoto">3x</button>
-          <button class="zoom-btn" data-scale="1.55" data-label="5x Optical 50MP">5x</button>
-          <button class="zoom-btn" data-scale="1.9" data-label="10x Optical Quality">10x</button>
-          <button class="zoom-btn" data-scale="2.35" data-label="100x Space Zoom">100x</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- Titanium Design & Color Switcher -->
-    <section id="design" class="section">
-      <div class="design-grid">
-        <div class="design-media reveal">
-          <img
-            src="https://upload.wikimedia.org/wikipedia/commons/f/fa/Samsung_Galaxy_S24_Ultra_with_retail_box%2C_front.jpg"
-            alt="Galaxy S24 Ultra flat Gorilla Armor display"
-          />
-        </div>
-        <div class="design-info reveal">
-          <span class="eyebrow">Craftsmanship</span>
-          <h2>Armored in <span class="gradient-text">Titanium</span></h2>
-          <p>
-            A durable titanium frame meets Corning® Gorilla® Armor—reducing reflections by up to 75% on a flat 6.8" QHD+ Dynamic AMOLED 2X display.
-          </p>
-
-          <div class="color-picker">
-            <span class="picker-title">Finish: <strong id="color-name">Titanium Gray</strong></span>
-            <div class="swatches">
-              <button class="swatch active" data-name="Titanium Gray" data-accent="#a3a8b4" style="--swatch:#8b909a" aria-label="Titanium Gray"></button>
-              <button class="swatch" data-name="Titanium Black" data-accent="#6366f1" style="--swatch:#26282e" aria-label="Titanium Black"></button>
-              <button class="swatch" data-name="Titanium Violet" data-accent="#a855f7" style="--swatch:#6b5b95" aria-label="Titanium Violet"></button>
-              <button class="swatch" data-name="Titanium Yellow" data-accent="#eab308" style="--swatch:#e3cf8b" aria-label="Titanium Yellow"></button>
+      <div class="hero-phone-wrap" id="hero-phone">
+        <div class="hero-phone">
+          <img src="images/s24u-front.png" alt="Galaxy S24 Ultra front view" width="1280" height="2656" fetchpriority="high" />
+          <div class="screen" aria-hidden="true">
+            <div class="wallpaper"></div>
+            <div class="lock">
+              <div class="lock-date" id="lock-date">Wednesday, 11 December</div>
+              <div class="lock-time" id="lock-time">05:13</div>
             </div>
+            <div class="punch"></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Specs Section -->
-    <section id="specs" class="section">
-      <div class="section-header reveal">
-        <span class="eyebrow">Hardware</span>
-        <h2>Flagship <span class="gradient-text">Specifications</span></h2>
+    <!-- ============ Highlights carousel ============ -->
+    <section class="section highlights" id="highlights">
+      <div class="container">
+        <h2 class="section-title reveal" data-i18n="hl.title">Get the highlights.</h2>
       </div>
 
-      <div class="specs-grid reveal">
-        <div class="spec-item"><span>Display</span><strong>6.8" QHD+ Dynamic AMOLED 2X (1–120Hz)</strong></div>
-        <div class="spec-item"><span>Processor</span><strong>Snapdragon® 8 Gen 3 for Galaxy</strong></div>
-        <div class="spec-item"><span>Main Camera</span><strong>200MP Wide + 50MP 5x + 10MP 3x + 12MP UW</strong></div>
-        <div class="spec-item"><span>Memory &amp; Storage</span><strong>12GB RAM • 256GB / 512GB / 1TB</strong></div>
-        <div class="spec-item"><span>Battery</span><strong>5,000mAh • 45W Super Fast Charging</strong></div>
-        <div class="spec-item"><span>Durability</span><strong>Titanium Frame • IP68 • Gorilla® Armor</strong></div>
+      <div class="carousel reveal" id="carousel">
+        <div class="track" id="track">
+          <article class="slide">
+            <img src="images/s24u-camera.jpg" alt="200MP quad camera" loading="lazy" />
+            <div class="slide-shade"></div>
+            <p class="slide-caption" data-i18n-html="hl.s1">A <strong>200MP camera</strong> that turns night into day.</p>
+          </article>
+          <article class="slide slide-ai">
+            <div class="ai-orb" aria-hidden="true"><span></span></div>
+            <p class="slide-caption" data-i18n-html="hl.s2"><strong>Circle to Search.</strong> Anything you see, instantly.</p>
+          </article>
+          <article class="slide">
+            <img src="images/s24u-spen.jpg" alt="Built-in S Pen" loading="lazy" />
+            <div class="slide-shade"></div>
+            <p class="slide-caption" data-i18n-html="hl.s3"><strong>Built-in S Pen.</strong> Write, sketch, sign — precisely.</p>
+          </article>
+          <article class="slide">
+            <img src="images/s24u-titanium.jpg" alt="Titanium frame" loading="lazy" />
+            <div class="slide-shade"></div>
+            <p class="slide-caption" data-i18n-html="hl.s4"><strong>Titanium frame.</strong> Light. Strong. Iconic.</p>
+          </article>
+          <article class="slide">
+            <img src="images/s24u-homescreen.jpg" alt="6.8 inch flat display" loading="lazy" />
+            <div class="slide-shade"></div>
+            <p class="slide-caption" data-i18n-html="hl.s5">A flat <strong>6.8″ display</strong> with 2,600 nits peak.</p>
+          </article>
+        </div>
+        <div class="carousel-ui">
+          <div class="dots" id="dots"></div>
+          <div class="arrows">
+            <button class="arrow" id="prev" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <button class="arrow" id="next" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Scroll-lit statement ============ -->
+    <section class="statement" id="statement">
+      <div class="container">
+        <p class="statement-text" id="statement-text" data-i18n="statement">Titanium on the outside. Galaxy AI on the inside. A phone that sees, thinks and creates like nothing before it.</p>
+      </div>
+    </section>
+
+    <!-- ============ Camera (sticky zoom) ============ -->
+    <section class="camera" id="camera">
+      <div class="camera-sticky">
+        <div class="camera-media">
+          <img src="images/s24u-camera.jpg" alt="Galaxy S24 Ultra camera system" id="cam-img" loading="lazy" />
+        </div>
+        <div class="camera-overlay">
+          <p class="eyebrow" data-i18n="cam.eyebrow">Camera</p>
+          <h2 class="big-title" data-i18n-html="cam.title">Zoom in.<br />Way in.</h2>
+          <div class="zoom-readout"><span id="zoom-num">1</span><small>×</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section camera-info">
+      <div class="container">
+        <p class="lead reveal" data-i18n-html="cam.lead">A <strong>200MP</strong> main sensor, a new <strong>50MP 5x optical</strong> telephoto and the AI-powered ProVisual Engine. From galaxies to faces across the stadium — every detail, sharp.</p>
+        <div class="stats">
+          <div class="stat reveal"><span class="stat-num" data-count="200" data-suffix="MP">200MP</span><span class="stat-label" data-i18n="cam.s1">Wide camera</span></div>
+          <div class="stat reveal"><span class="stat-num" data-count="100" data-suffix="×">100×</span><span class="stat-label" data-i18n="cam.s2">Space Zoom</span></div>
+          <div class="stat reveal"><span class="stat-num" data-count="5" data-suffix="×">5×</span><span class="stat-label" data-i18n="cam.s3">50MP optical zoom</span></div>
+          <div class="stat reveal"><span class="stat-num">8K</span><span class="stat-label" data-i18n="cam.s4">Video recording</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Galaxy AI bento ============ -->
+    <section class="section ai" id="ai">
+      <div class="container">
+        <p class="eyebrow reveal" data-i18n="ai.eyebrow">Galaxy AI</p>
+        <h2 class="section-title reveal" data-i18n-html="ai.title">Your phone just got<br /><span class="ai-text">a lot smarter.</span></h2>
+
+        <div class="bento">
+          <article class="tile tile-wide reveal">
+            <div class="tile-copy">
+              <h3 data-i18n="ai.c1t">Circle to Search with Google</h3>
+              <p data-i18n="ai.c1d">Circle, highlight or scribble on anything on your screen to search it — without switching apps.</p>
+            </div>
+            <div class="circle-demo" aria-hidden="true">
+              <div class="cd-card"><div class="cd-img"></div><div class="cd-line"></div><div class="cd-line short"></div></div>
+              <svg class="cd-ring" viewBox="0 0 200 140"><path d="M100 18c48 0 82 22 82 52s-34 52-82 52S18 100 18 70 52 18 106 20"/></svg>
+            </div>
+          </article>
+
+          <article class="tile reveal">
+            <h3 data-i18n="ai.c2t">Live Translate</h3>
+            <p data-i18n="ai.c2d">Two-way, real-time voice translation of your calls.</p>
+            <div class="translate-demo" aria-hidden="true"><span id="translate-word">Hello</span></div>
+          </article>
+
+          <article class="tile reveal">
+            <h3 data-i18n="ai.c3t">Generative Edit</h3>
+            <p data-i18n="ai.c3d">Move, remove or resize objects. AI fills in the rest.</p>
+            <div class="edit-demo" aria-hidden="true"><div class="ed-obj"></div></div>
+          </article>
+
+          <article class="tile reveal">
+            <h3 data-i18n="ai.c4t">Note Assist</h3>
+            <p data-i18n="ai.c4d">Auto-format, summarize and translate your notes in a tap.</p>
+          </article>
+
+          <article class="tile reveal">
+            <h3 data-i18n="ai.c5t">Interpreter</h3>
+            <p data-i18n="ai.c5d">Split-screen conversations in another language — even offline.</p>
+          </article>
+
+          <article class="tile reveal">
+            <h3 data-i18n="ai.c6t">Chat Assist</h3>
+            <p data-i18n="ai.c6d">The right tone for every message, every time.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Performance ============ -->
+    <section class="section perf" id="performance">
+      <div class="container center">
+        <div class="chip reveal" aria-hidden="true">
+          <div class="chip-inner">
+            <span class="chip-brand">Snapdragon</span>
+            <span class="chip-model">8 Gen 3</span>
+            <span class="chip-for">for Galaxy</span>
+          </div>
+        </div>
+        <p class="eyebrow reveal" data-i18n="perf.eyebrow">Performance</p>
+        <h2 class="section-title reveal" data-i18n-html="perf.title">The fastest Galaxy.<br /><span class="gold-text">Ever.</span></h2>
+        <p class="lead lead-center reveal" data-i18n="perf.lead">Snapdragon® 8 Gen 3 for Galaxy powers on-device AI, console-level ray-traced gaming and all-day battery — kept cool by a vapor chamber 1.9× larger.</p>
+        <div class="stats">
+          <div class="stat reveal"><span class="stat-num" data-count="1.9" data-decimals="1" data-suffix="×">1.9×</span><span class="stat-label" data-i18n="perf.s1">Larger vapor chamber</span></div>
+          <div class="stat reveal"><span class="stat-num" data-count="5000" data-suffix="">5000</span><span class="stat-label" data-i18n="perf.s2">mAh battery</span></div>
+          <div class="stat reveal"><span class="stat-num" data-count="45" data-suffix="W">45W</span><span class="stat-label" data-i18n="perf.s3">Super Fast Charging</span></div>
+          <div class="stat reveal"><span class="stat-num" data-count="7" data-suffix="">7</span><span class="stat-label" data-i18n="perf.s4">Years of OS updates</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ S Pen split ============ -->
+    <section class="section split">
+      <div class="container split-grid">
+        <div class="split-media reveal">
+          <img src="images/s24u-spen.jpg" alt="Galaxy S24 Ultra with S Pen" loading="lazy" />
+        </div>
+        <div class="split-copy reveal">
+          <p class="eyebrow" data-i18n="spen.eyebrow">S Pen</p>
+          <h2 class="section-title" data-i18n-html="spen.title">The pen is<br />mightier.</h2>
+          <p class="lead" data-i18n="spen.lead">Built right in. Sketch, take notes, sign documents and Circle to Search with pixel-perfect precision.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Display split ============ -->
+    <section class="section split">
+      <div class="container split-grid reverse">
+        <div class="split-media reveal">
+          <img src="images/s24u-display.jpg" alt="Galaxy S24 Ultra anti-reflective display" loading="lazy" />
+        </div>
+        <div class="split-copy reveal">
+          <p class="eyebrow" data-i18n="disp.eyebrow">Display</p>
+          <h2 class="section-title" data-i18n-html="disp.title">Brilliant<br />in any light.</h2>
+          <p class="lead" data-i18n="disp.lead">A flat 6.8″ QHD+ Dynamic AMOLED 2X with Corning® Gorilla® Armor cuts reflections by up to 75%. Up to 2,600 nits, 1–120Hz adaptive.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Colors (light section) ============ -->
+    <section class="section colors" id="design">
+      <div class="container center">
+        <p class="eyebrow eyebrow-dark reveal" data-i18n="col.eyebrow">Design</p>
+        <h2 class="section-title reveal" data-i18n-html="col.title">Forged in titanium.<br />Four finishes.</h2>
+        <div class="color-stage reveal">
+          <img
+            id="color-img"
+            src="https://images.samsung.com/is/image/samsung/p6pim/ps/2401/gallery/ps-galaxy-s24-s928-sm-s928bztcmec-539413217?$1164_776_PNG$"
+            alt="Galaxy S24 Ultra in Titanium"
+            loading="lazy"
+            onerror="this.onerror=null;this.src='images/s24u-titanium.jpg';this.classList.add('fallback')"
+          />
+        </div>
+        <div class="swatches reveal" role="radiogroup" aria-label="Color">
+          <button class="sw active" data-color="gray" style="--c:#8f8b85" aria-label="Titanium Gray"></button>
+          <button class="sw" data-color="black" style="--c:#2c2c2e" aria-label="Titanium Black"></button>
+          <button class="sw" data-color="violet" style="--c:#5e5770" aria-label="Titanium Violet"></button>
+          <button class="sw" data-color="yellow" style="--c:#e6d6a6" aria-label="Titanium Yellow"></button>
+        </div>
+        <p class="color-name" id="color-name" data-i18n="col.gray">Titanium Gray</p>
+      </div>
+    </section>
+
+    <!-- ============ Specs ============ -->
+    <section class="section specs" id="specs">
+      <div class="container">
+        <h2 class="section-title reveal" data-i18n="spec.title">Tech specs.</h2>
+        <dl class="spec-list">
+          <div class="spec reveal"><dt data-i18n="spec.display">Display</dt><dd data-i18n="spec.displayV">6.8″ QHD+ Dynamic AMOLED 2X, 1–120Hz, 2,600 nits peak, Gorilla® Armor</dd></div>
+          <div class="spec reveal"><dt data-i18n="spec.chip">Processor</dt><dd>Snapdragon® 8 Gen 3 for Galaxy</dd></div>
+          <div class="spec reveal"><dt data-i18n="spec.rear">Rear cameras</dt><dd data-i18n="spec.rearV">200MP wide · 50MP 5× telephoto · 10MP 3× telephoto · 12MP ultra-wide</dd></div>
+          <div class="spec reveal"><dt data-i18n="spec.front">Front camera</dt><dd>12MP</dd></div>
+          <div class="spec reveal"><dt data-i18n="spec.mem">Memory &amp; storage</dt><dd data-i18n="spec.memV">12GB RAM · 256GB / 512GB / 1TB</dd></div>
+          <div class="spec reveal"><dt data-i18n="spec.bat">Battery</dt><dd data-i18n="spec.batV">5,000mAh · 45W wired · wireless charging</dd></div>
+          <div class="spec reveal"><dt data-i18n="spec.dur">Durability</dt><dd data-i18n="spec.durV">Titanium frame · IP68 water &amp; dust resistance</dd></div>
+          <div class="spec reveal"><dt data-i18n="spec.os">Software</dt><dd data-i18n="spec.osV">Android 14 · One UI 6.1 · 7 years of OS &amp; security updates</dd></div>
+          <div class="spec reveal"><dt data-i18n="spec.size">Size &amp; weight</dt><dd data-i18n="spec.sizeV">162.3 × 79 × 8.6 mm · 232 g</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ============ Final CTA ============ -->
+    <section class="section final">
+      <div class="container center">
+        <h2 class="hero-title titanium-text reveal" data-i18n-html="final.title">Epic,<br />just like that.</h2>
+        <a href="#top" class="pill reveal" data-i18n="final.cta">Back to top</a>
       </div>
     </section>
   </main>
 
   <footer class="footer">
-    <p>Galaxy S24 Ultra Showcase • Built for mobile &amp; desktop</p>
+    <div class="container">
+      <p data-i18n="footer.note">Fan-made showcase. Not affiliated with Samsung. Galaxy, S Pen and Galaxy AI are trademarks of Samsung Electronics.</p>
+      <p class="credits">
+        <span data-i18n="footer.photos">Photos:</span>
+        <a href="https://commons.wikimedia.org/wiki/File:Samsung_Galaxy_S24_Ultra_with_dark_Background.jpg" target="_blank" rel="noopener">Simon Waldherr</a>,
+        <a href="https://commons.wikimedia.org/wiki/File:Samsung_S24_Ultra_Phone.png" target="_blank" rel="noopener">FarihF10</a>,
+        <a href="https://commons.wikimedia.org/wiki/File:Samsung-Galaxy-S24-Ultra-Front.jpg" target="_blank" rel="noopener">TGspot</a>
+        — Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. <span data-i18n="footer.render">Product render © Samsung.</span>
+      </p>
+    </div>
   </footer>
 
   <script src="app.js"></script>
