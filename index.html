@@ -3,158 +3,174 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Galaxy S24 Ultra — Unrooted Linux &amp; Antigravity CLI Lab</title>
+  <title>Galaxy S24 Ultra | Titanium &amp; Galaxy AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div class="bg-glow" aria-hidden="true"></div>
-  <div class="container">
-    <header class="hero">
-      <div class="hero-top">
-        <span class="pill">
-          <span class="dot" aria-hidden="true"></span>
-          SM-S928B • aarch64 • No Root
-        </span>
-        <span class="pill pill-muted">Snapdragon 8 Gen 3</span>
+  <div class="ambient-glow" aria-hidden="true"></div>
+
+  <header class="navbar">
+    <a href="#hero" class="brand">GALAXY <span>S24 ULTRA</span></a>
+    <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav-links">
+      <a href="#features">Galaxy AI</a>
+      <a href="#camera">200MP Camera</a>
+      <a href="#design">Titanium</a>
+      <a href="#specs">Specs</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="hero" class="hero">
+      <div class="hero-content reveal">
+        <div class="badge">Galaxy AI is here</div>
+        <h1>Galaxy S24 <span class="gradient-text">Ultra</span></h1>
+        <p class="subtitle">
+          Forged in Titanium. Powered by Snapdragon® 8 Gen 3. Engineered with a 200MP ProVisual Engine and built-in S Pen.
+        </p>
+        <div class="hero-actions">
+          <a href="#camera" class="btn btn-primary">Explore 200MP</a>
+          <a href="#specs" class="btn btn-ghost">Full Specs</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><strong>200MP</strong><span>Quad Telephoto</span></div>
+          <div class="stat"><strong>2,600 nits</strong><span>Peak Brightness</span></div>
+          <div class="stat"><strong>5,000mAh</strong><span>All-Day Battery</span></div>
+        </div>
       </div>
 
-      <h1>Turning a Galaxy S24 Ultra Into a Pocket Linux Lab</h1>
-      <p class="lead">
-        A complete 4-stage field guide to running an unrooted
-        <a href="https://en.wikipedia.org/wiki/Ubuntu" target="_blank" rel="noopener">Ubuntu</a>
-        userland on a
-        <a href="https://en.wikipedia.org/wiki/Samsung_Galaxy_S24" target="_blank" rel="noopener">Samsung Galaxy S24 Ultra</a>
-        using <a href="https://en.wikipedia.org/wiki/Termux" target="_blank" rel="noopener">Termux</a>,
-        authenticating <a href="https://cli.github.com/" target="_blank" rel="noopener">GitHub CLI</a>,
-        installing <strong>Antigravity CLI (<code>agy</code>)</strong>, and shipping live to GitHub Pages.
-      </p>
-
-      <div class="quick-links">
-        <a href="https://en.wikipedia.org/wiki/Termux" target="_blank" rel="noopener">Termux (Wikipedia) ↗</a>
-        <a href="https://wiki.termux.com/" target="_blank" rel="noopener">Termux Wiki ↗</a>
-        <a href="https://en.wikipedia.org/wiki/F-Droid" target="_blank" rel="noopener">F-Droid (Wikipedia) ↗</a>
-        <a href="https://proot-me.github.io/" target="_blank" rel="noopener">PRoot Docs ↗</a>
-        <a href="https://en.wikipedia.org/wiki/GitHub#GitHub_Pages" target="_blank" rel="noopener">GitHub Pages ↗</a>
+      <div class="hero-visual reveal">
+        <div class="phone-stage">
+          <div class="ring-pulse"></div>
+          <img
+            src="https://images.samsung.com/is/image/samsung/p6pim/ps/2401/gallery/ps-galaxy-s24-s928-sm-s928bztcmec-539413217?$1164_776_PNG$"
+            alt="Samsung Galaxy S24 Ultra in Titanium"
+            class="hero-phone"
+            loading="eager"
+          />
+        </div>
       </div>
-    </header>
+    </section>
 
-    <main class="steps">
-      <article class="card">
-        <div class="step-header">
-          <span class="step-num">STAGE 01</span>
-          <span class="step-tag">Userland • No Root</span>
-        </div>
-        <h2>Bootstrapping a Linux Userland on Galaxy S24 Ultra</h2>
-        <p>
-          Android apps run inside strict <a href="https://en.wikipedia.org/wiki/Security-Enhanced_Linux" target="_blank" rel="noopener">SELinux</a>
-          sandboxes without root privileges. To bypass Google Play's legacy target-SDK restrictions,
-          I installed the actively maintained <a href="https://en.wikipedia.org/wiki/Termux" target="_blank" rel="noopener">Termux</a>
-          build from <a href="https://en.wikipedia.org/wiki/F-Droid" target="_blank" rel="noopener">F-Droid</a>.
-        </p>
-        <p>
-          Next, I installed <code>proot-distro</code>, which wraps <a href="https://proot-me.github.io/" target="_blank" rel="noopener">PRoot</a>
-          (an unprivileged user-space implementation of <code>chroot</code> using <code>ptrace</code> syscall
-          interception) to run a full <code>aarch64</code> Ubuntu environment—unlocking <code>root@localhost:~#</code>
-          and native Python 3.14.10 without touching the bootloader or Samsung Knox.
-        </p>
-        <div class="code-block">
-          <div class="code-bar">
-            <span class="dots"><i></i><i></i><i></i></span>
-            <span class="code-title">termux → ubuntu</span>
-            <button class="copy-btn" type="button">Copy</button>
+    <!-- Galaxy AI Section -->
+    <section id="features" class="section">
+      <div class="section-header reveal">
+        <span class="eyebrow">Intelligence</span>
+        <h2>Next-Gen <span class="gradient-text">Galaxy AI</span></h2>
+        <p>Search, translate, edit, and create at the speed of thought.</p>
+      </div>
+
+      <div class="cards-grid">
+        <article class="glass-card reveal">
+          <div class="card-icon">◎</div>
+          <h3>Circle to Search</h3>
+          <p>Circle anything on your screen with your finger or S Pen to get instant Google Search results without leaving your app.</p>
+        </article>
+        <article class="glass-card reveal">
+          <div class="card-icon">⇄</div>
+          <h3>Live Translate</h3>
+          <p>Real-time two-way voice and text translation right inside your phone calls and messages across 13+ languages.</p>
+        </article>
+        <article class="glass-card reveal">
+          <div class="card-icon">✦</div>
+          <h3>Generative Edit</h3>
+          <p>Move objects, fill in backgrounds, and straighten crooked shots effortlessly with on-device &amp; cloud AI.</p>
+        </article>
+        <article class="glass-card reveal">
+          <div class="card-icon">✎</div>
+          <h3>Note Assist &amp; S Pen</h3>
+          <p>Jot down messy notes with the embedded S Pen and let AI auto-format, summarize, and translate them in seconds.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Interactive Camera & Zoom Showcase -->
+    <section id="camera" class="section">
+      <div class="section-header reveal">
+        <span class="eyebrow">ProVisual Engine</span>
+        <h2>200MP. <span class="gradient-text">Space Zoom.</span></h2>
+        <p>Tap a zoom level to preview the Quad Telephoto system in action.</p>
+      </div>
+
+      <div class="camera-showcase reveal">
+        <div class="camera-viewport">
+          <img
+            id="zoom-image"
+            src="https://upload.wikimedia.org/wikipedia/commons/8/8e/Samsung_Galaxy_S24_Ultra.jpg"
+            alt="Samsung Galaxy S24 Ultra Camera System"
+          />
+          <div class="zoom-hud">
+            <span id="zoom-label">1x Wide • 200MP</span>
+            <span class="rec-dot">● AI NIGHTGRAPHY</span>
           </div>
-          <pre><code>pkg update && pkg upgrade -y
-pkg install -y proot-distro
-proot-distro install ubuntu
-proot-distro login ubuntu</code></pre>
         </div>
-      </article>
 
-      <article class="card">
-        <div class="step-header">
-          <span class="step-num">STAGE 02</span>
-          <span class="step-tag">Git &amp; Auth</span>
+        <div class="zoom-controls" role="group" aria-label="Camera zoom levels">
+          <button class="zoom-btn active" data-scale="1" data-label="1x Wide • 200MP">1x</button>
+          <button class="zoom-btn" data-scale="1.25" data-label="3x Optical Telephoto">3x</button>
+          <button class="zoom-btn" data-scale="1.55" data-label="5x Optical 50MP">5x</button>
+          <button class="zoom-btn" data-scale="1.9" data-label="10x Optical Quality">10x</button>
+          <button class="zoom-btn" data-scale="2.35" data-label="100x Space Zoom">100x</button>
         </div>
-        <h2>Setting Up Dev Tools &amp; GitHub Authentication</h2>
-        <p>
-          Inside Ubuntu, I installed core CLI utilities—<code>curl</code>, <code>git</code>,
-          <a href="https://cli.github.com/" target="_blank" rel="noopener"><code>gh</code> (GitHub CLI)</a>,
-          and <code>ca-certificates</code>—using <code>apt</code>.
-        </p>
-        <p>
-          When switching between Termux and the mobile browser disrupted the one-time OAuth device code,
-          I generated a <a href="https://github.com/settings/tokens" target="_blank" rel="noopener">Personal Access Token</a>
-          (with <code>repo</code>, <code>read:org</code>, and <code>workflow</code> scopes) and authenticated
-          <code>gh auth login</code> directly.
-        </p>
-        <div class="code-block">
-          <div class="code-bar">
-            <span class="dots"><i></i><i></i><i></i></span>
-            <span class="code-title">ubuntu — apt &amp; gh</span>
-            <button class="copy-btn" type="button">Copy</button>
+      </div>
+    </section>
+
+    <!-- Titanium Design & Color Switcher -->
+    <section id="design" class="section">
+      <div class="design-grid">
+        <div class="design-media reveal">
+          <img
+            src="https://upload.wikimedia.org/wikipedia/commons/f/fa/Samsung_Galaxy_S24_Ultra_with_retail_box%2C_front.jpg"
+            alt="Galaxy S24 Ultra flat Gorilla Armor display"
+          />
+        </div>
+        <div class="design-info reveal">
+          <span class="eyebrow">Craftsmanship</span>
+          <h2>Armored in <span class="gradient-text">Titanium</span></h2>
+          <p>
+            A durable titanium frame meets Corning® Gorilla® Armor—reducing reflections by up to 75% on a flat 6.8" QHD+ Dynamic AMOLED 2X display.
+          </p>
+
+          <div class="color-picker">
+            <span class="picker-title">Finish: <strong id="color-name">Titanium Gray</strong></span>
+            <div class="swatches">
+              <button class="swatch active" data-name="Titanium Gray" data-accent="#a3a8b4" style="--swatch:#8b909a" aria-label="Titanium Gray"></button>
+              <button class="swatch" data-name="Titanium Black" data-accent="#6366f1" style="--swatch:#26282e" aria-label="Titanium Black"></button>
+              <button class="swatch" data-name="Titanium Violet" data-accent="#a855f7" style="--swatch:#6b5b95" aria-label="Titanium Violet"></button>
+              <button class="swatch" data-name="Titanium Yellow" data-accent="#eab308" style="--swatch:#e3cf8b" aria-label="Titanium Yellow"></button>
+            </div>
           </div>
-          <pre><code>apt update && apt install -y curl git gh ca-certificates
-gh auth login</code></pre>
         </div>
-      </article>
+      </div>
+    </section>
 
-      <article class="card">
-        <div class="step-header">
-          <span class="step-num">STAGE 03</span>
-          <span class="step-tag">Antigravity CLI</span>
-        </div>
-        <h2>Installing Antigravity CLI (<code>agy</code>) &amp; Creating the Workspace</h2>
-        <p>
-          With the <code>aarch64</code> Linux userland ready, I ran the official Antigravity CLI
-          installer script, added it to <code>PATH</code> in <code>~/.bashrc</code>, and completed
-          headless Google authentication. Then I created <code>~/project/testing</code> and launched
-          <code>agy</code> inside the project root.
-        </p>
-        <div class="code-block">
-          <div class="code-bar">
-            <span class="dots"><i></i><i></i><i></i></span>
-            <span class="code-title">ubuntu — agy setup</span>
-            <button class="copy-btn" type="button">Copy</button>
-          </div>
-          <pre><code>curl -fsSL https://antigravity.google/cli/install.sh | bash
-source ~/.bashrc
-mkdir -p ~/project/testing && cd ~/project/testing
-agy</code></pre>
-        </div>
-      </article>
+    <!-- Specs Section -->
+    <section id="specs" class="section">
+      <div class="section-header reveal">
+        <span class="eyebrow">Hardware</span>
+        <h2>Flagship <span class="gradient-text">Specifications</span></h2>
+      </div>
 
-      <article class="card">
-        <div class="step-header">
-          <span class="step-num">STAGE 04</span>
-          <span class="step-tag">Ship to Prod</span>
-        </div>
-        <h2>Autonomous Code Generation, Git Push &amp; GitHub Pages</h2>
-        <p>
-          Inside <code>agy</code>, I generated the static site assets (<code>index.html</code>,
-          <code>style.css</code>, <code>app.js</code>), initialized Git on branch <code>main</code>,
-          pushed to GitHub, and enabled <a href="https://en.wikipedia.org/wiki/GitHub#GitHub_Pages" target="_blank" rel="noopener">GitHub Pages</a>
-          on <code>main</code> (<code>/</code> root).
-        </p>
-        <div class="code-block">
-          <div class="code-bar">
-            <span class="dots"><i></i><i></i><i></i></span>
-            <span class="code-title">git &amp; github pages</span>
-            <button class="copy-btn" type="button">Copy</button>
-          </div>
-          <pre><code>git init -b main
-git add .
-git commit -m "Deploy S24 Ultra Termux workflow"
-git push -u origin main
-gh api -X POST repos/mohammed-el-baraka/test-termux/pages \
-  -f build_type=legacy -f source[branch]=main -f source[path]=/</code></pre>
-        </div>
-      </article>
-    </main>
+      <div class="specs-grid reveal">
+        <div class="spec-item"><span>Display</span><strong>6.8" QHD+ Dynamic AMOLED 2X (1–120Hz)</strong></div>
+        <div class="spec-item"><span>Processor</span><strong>Snapdragon® 8 Gen 3 for Galaxy</strong></div>
+        <div class="spec-item"><span>Main Camera</span><strong>200MP Wide + 50MP 5x + 10MP 3x + 12MP UW</strong></div>
+        <div class="spec-item"><span>Memory &amp; Storage</span><strong>12GB RAM • 256GB / 512GB / 1TB</strong></div>
+        <div class="spec-item"><span>Battery</span><strong>5,000mAh • 45W Super Fast Charging</strong></div>
+        <div class="spec-item"><span>Durability</span><strong>Titanium Frame • IP68 • Gorilla® Armor</strong></div>
+      </div>
+    </section>
+  </main>
 
-    <footer class="footer">
-      <p>Built &amp; deployed from a Samsung Galaxy S24 Ultra • Termux + proot-distro Ubuntu + agy</p>
-    </footer>
-  </div>
+  <footer class="footer">
+    <p>Galaxy S24 Ultra Showcase • Built for mobile &amp; desktop</p>
+  </footer>
 
   <script src="app.js"></script>
 </body>
