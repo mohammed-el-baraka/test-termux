@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Linux Mobile Lab — Terminal Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="status-dot" aria-hidden="true"></span>
+        <div>
+          <h1>mobile-lab@localhost</h1>
+          <p class="subtitle">aarch64 • Linux 6.6.18-mobile • Termux / Proot</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <span class="badge" id="uptime-badge">up 04:12:38</span>
+        <button class="btn btn-ghost" id="refresh-btn" type="button">Refresh</button>
+      </div>
+    </header>
+
+    <main class="grid">
+      <section class="card stats-card" aria-label="System Metrics">
+        <div class="card-header">
+          <h2>System Telemetry</h2>
+          <span class="mono-tag">htop</span>
+        </div>
+        <div class="metrics-grid">
+          <div class="metric">
+            <div class="metric-label">
+              <span>CPU Load</span>
+              <span id="cpu-val" class="mono">24%</span>
+            </div>
+            <div class="bar"><div class="bar-fill" id="cpu-bar" style="width: 24%"></div></div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">
+              <span>Memory</span>
+              <span id="mem-val" class="mono">3.1 / 8.0 GB</span>
+            </div>
+            <div class="bar"><div class="bar-fill accent-blue" id="mem-bar" style="width: 39%"></div></div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">
+              <span>Storage (/data)</span>
+              <span id="disk-val" class="mono">42 / 128 GB</span>
+            </div>
+            <div class="bar"><div class="bar-fill accent-amber" id="disk-bar" style="width: 33%"></div></div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">
+              <span>Battery / Thermal</span>
+              <span id="temp-val" class="mono">87% • 34°C</span>
+            </div>
+            <div class="bar"><div class="bar-fill accent-green" id="temp-bar" style="width: 87%"></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card services-card" aria-label="Lab Services">
+        <div class="card-header">
+          <h2>Lab Services</h2>
+          <span class="mono-tag">systemctl</span>
+        </div>
+        <ul class="service-list" id="service-list">
+          <li class="service-item">
+            <div>
+              <strong>sshd</strong>
+              <span class="service-meta">port 8022 • OpenSSH 9.6</span>
+            </div>
+            <button class="toggle-btn active" data-service="sshd" type="button">active</button>
+          </li>
+          <li class="service-item">
+            <div>
+              <strong>dockerd</strong>
+              <span class="service-meta">rootless • 2 containers</span>
+            </div>
+            <button class="toggle-btn active" data-service="dockerd" type="button">active</button>
+          </li>
+          <li class="service-item">
+            <div>
+              <strong>tailscaled</strong>
+              <span class="service-meta">100.64.0.14 • mesh vpn</span>
+            </div>
+            <button class="toggle-btn active" data-service="tailscaled" type="button">active</button>
+          </li>
+          <li class="service-item">
+            <div>
+              <strong>code-server</strong>
+              <span class="service-meta">127.0.0.1:8443</span>
+            </div>
+            <button class="toggle-btn" data-service="code-server" type="button">stopped</button>
+          </li>
+        </ul>
+      </section>
+
+      <section class="card terminal-card" aria-label="Interactive Terminal">
+        <div class="card-header">
+          <h2>Interactive Shell</h2>
+          <span class="mono-tag">zsh</span>
+        </div>
+        <div class="terminal-window" id="terminal-output" role="log" aria-live="polite">
+          <div class="term-line"><span class="prompt">lab@mobile:~$</span> uname -a</div>
+          <div class="term-out">Linux mobile-lab 6.6.18-aarch64 #1 SMP PREEMPT arm64 GNU/Linux</div>
+          <div class="term-line"><span class="prompt">lab@mobile:~$</span> ip -br addr show wlan0</div>
+          <div class="term-out">wlan0            UP             192.168.1.42/24</div>
+          <div class="term-line"><span class="prompt">lab@mobile:~$</span> <span class="muted">Type 'help' for available commands.</span></div>
+        </div>
+        <form class="terminal-input-row" id="terminal-form">
+          <span class="prompt">lab@mobile:~$</span>
+          <input
+            type="text"
+            id="terminal-input"
+            placeholder="help, neofetch, ps, clear..."
+            autocomplete="off"
+            spellcheck="false"
+            aria-label="Terminal command input"
+          />
+          <button class="btn btn-primary" type="submit">Run</button>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
