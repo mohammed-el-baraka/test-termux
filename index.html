@@ -1,51 +1,50 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#000000" />
-  <meta name="description" content="Galaxy S24 Ultra — Titanium, Galaxy AI, 200MP camera and built-in S Pen." />
-  <title>Galaxy S24 Ultra</title>
+  <meta name="theme-color" content="#0a0d14" />
+  <meta name="description" content="Antigravity CLI (agy) — Features, architecture, slash commands, execution modes, sandboxing, and best practices to master your terminal AI agent." />
+  <title>Antigravity CLI (agy) — Features, Architecture &amp; Mastery Guide</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
-  <!-- ============ Global nav ============ -->
+  <!-- ============ Global Nav ============ -->
   <header class="gnav" id="gnav">
     <div class="gnav-inner">
-      <a href="#top" class="gnav-logo" aria-label="Galaxy S24 Ultra">
-        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5 15c4-1 10-5 14-9" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>
-        <span>Galaxy</span>
+      <a href="#top" class="gnav-logo" aria-label="Antigravity CLI Home">
+        <span class="logo-mark" aria-hidden="true">&gt;_</span>
+        <span>antigravity<strong>.cli</strong></span>
       </a>
 
       <nav class="gnav-links" id="gnav-links">
-        <a href="#highlights" data-i18n="nav.overview">Overview</a>
-        <a href="#ai" data-i18n="nav.ai">Galaxy AI</a>
-        <a href="#camera" data-i18n="nav.camera">Camera</a>
-        <a href="#performance" data-i18n="nav.performance">Performance</a>
-        <a href="#design" data-i18n="nav.design">Design</a>
-        <a href="#specs" data-i18n="nav.specs">Specs</a>
+        <a href="#features">Features</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#modes">Modes</a>
+        <a href="#commands">Commands</a>
+        <a href="#mastery">Best Practices</a>
+        <a href="#config">Config</a>
       </nav>
 
       <div class="gnav-actions">
-        <div class="lang" role="group" aria-label="Language">
-          <button class="lang-btn" data-lang="en">EN</button>
-          <button class="lang-btn" data-lang="fr">FR</button>
-          <button class="lang-btn lang-ar" data-lang="ar">ع</button>
-        </div>
+        <a href="https://antigravity.google/docs/cli/reference" target="_blank" rel="noopener" class="nav-doc-link">Official Docs ↗</a>
         <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
       </div>
     </div>
   </header>
 
-  <!-- ============ Product sub-nav (sticky) ============ -->
+  <!-- ============ Sticky Sub-nav ============ -->
   <div class="subnav" id="subnav">
     <div class="subnav-inner">
-      <span class="subnav-title">Galaxy S24 Ultra</span>
-      <a href="#specs" class="pill pill-sm" data-i18n="subnav.cta">Tech Specs</a>
+      <span class="subnav-title"><code>agy</code> · Terminal Agent Harness</span>
+      <div class="subnav-right">
+        <code class="subnav-cmd">agy --mode=auto</code>
+        <a href="#commands" class="pill pill-sm">Command Reference</a>
+      </div>
     </div>
   </div>
 
@@ -54,265 +53,381 @@
     <!-- ============ Hero ============ -->
     <section class="hero" id="hero">
       <div class="hero-glow" aria-hidden="true"></div>
-      <div class="hero-copy">
-        <p class="eyebrow-lg">Galaxy S24 Ultra</p>
-        <h1 class="hero-title titanium-text" data-i18n-html="hero.title">Galaxy AI<br />is here.</h1>
-        <p class="hero-sub" data-i18n="hero.sub">Titanium. 200MP. Built-in S Pen. The most epic Galaxy yet.</p>
-        <div class="hero-ctas">
-          <a href="#highlights" class="pill" data-i18n="hero.cta1">Discover</a>
-          <a href="#specs" class="link-arrow" data-i18n="hero.cta2">See all specs</a>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow-badge">
+            <span class="pulse-dot"></span>
+            <span>Antigravity CLI · <code>agy</code></span>
+          </div>
+          <h1 class="hero-title">Your AI agent,<br /><span class="gradient-text">native to the shell.</span></h1>
+          <p class="hero-sub">
+            Multi-step reasoning, OS-sandboxed tool execution, parallel subagents, swarms, and headless CI scripting — all from your terminal, SSH session, or pipeline.
+          </p>
+          <div class="hero-ctas">
+            <a href="#mastery" class="pill">Use It Perfectly</a>
+            <a href="#how-it-works" class="link-arrow">How it works</a>
+          </div>
+          <div class="hero-quick-cmd">
+            <span class="prompt-glyph">$</span>
+            <code id="hero-install-cmd">agy --mode=auto</code>
+            <button class="copy-btn" data-copy="agy --mode=auto" aria-label="Copy launch command">Copy</button>
+          </div>
         </div>
-      </div>
 
-      <div class="hero-phone-wrap" id="hero-phone">
-        <div class="hero-phone">
-          <img src="images/s24u-front.png" alt="Galaxy S24 Ultra front view" width="1280" height="2656" fetchpriority="high" />
-          <div class="screen" aria-hidden="true">
-            <div class="wallpaper"></div>
-            <div class="lock">
-              <div class="lock-date" id="lock-date">Wednesday, 11 December</div>
-              <div class="lock-time" id="lock-time">05:13</div>
+        <!-- Interactive Terminal Window -->
+        <div class="terminal-card" id="hero-terminal">
+          <div class="term-bar">
+            <div class="term-dots" aria-hidden="true">
+              <span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span>
             </div>
-            <div class="punch"></div>
+            <div class="term-tabs" role="tablist" aria-label="CLI workflow demos">
+              <button class="term-tab active" data-demo="interactive" role="tab" aria-selected="true">Interactive</button>
+              <button class="term-tab" data-demo="plan" role="tab" aria-selected="false">/plan</button>
+              <button class="term-tab" data-demo="headless" role="tab" aria-selected="false">agy -p</button>
+              <button class="term-tab" data-demo="swarm" role="tab" aria-selected="false">/swarm</button>
+            </div>
+          </div>
+          <div class="term-body" id="term-body" aria-live="polite">
+            <!-- Populated by app.js -->
+          </div>
+          <div class="term-status">
+            <span class="status-pill" id="term-mode-badge">mode: auto</span>
+            <span class="status-meta" id="term-ctx-meta">ctx 18k/1M · sandbox: on</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ============ Highlights carousel ============ -->
-    <section class="section highlights" id="highlights">
+    <!-- ============ Core Features ============ -->
+    <section class="section" id="features">
       <div class="container">
-        <h2 class="section-title reveal" data-i18n="hl.title">Get the highlights.</h2>
-      </div>
-
-      <div class="carousel reveal" id="carousel">
-        <div class="track" id="track">
-          <article class="slide">
-            <img src="images/s24u-camera.jpg" alt="200MP quad camera" loading="lazy" />
-            <div class="slide-shade"></div>
-            <p class="slide-caption" data-i18n-html="hl.s1">A <strong>200MP camera</strong> that turns night into day.</p>
-          </article>
-          <article class="slide slide-ai">
-            <div class="ai-orb" aria-hidden="true"><span></span></div>
-            <p class="slide-caption" data-i18n-html="hl.s2"><strong>Circle to Search.</strong> Anything you see, instantly.</p>
-          </article>
-          <article class="slide">
-            <img src="images/s24u-spen.jpg" alt="Built-in S Pen" loading="lazy" />
-            <div class="slide-shade"></div>
-            <p class="slide-caption" data-i18n-html="hl.s3"><strong>Built-in S Pen.</strong> Write, sketch, sign — precisely.</p>
-          </article>
-          <article class="slide">
-            <img src="images/s24u-titanium.jpg" alt="Titanium frame" loading="lazy" />
-            <div class="slide-shade"></div>
-            <p class="slide-caption" data-i18n-html="hl.s4"><strong>Titanium frame.</strong> Light. Strong. Iconic.</p>
-          </article>
-          <article class="slide">
-            <img src="images/s24u-homescreen.jpg" alt="6.8 inch flat display" loading="lazy" />
-            <div class="slide-shade"></div>
-            <p class="slide-caption" data-i18n-html="hl.s5">A flat <strong>6.8″ display</strong> with 2,600 nits peak.</p>
-          </article>
-        </div>
-        <div class="carousel-ui">
-          <div class="dots" id="dots"></div>
-          <div class="arrows">
-            <button class="arrow" id="prev" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-            <button class="arrow" id="next" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ Scroll-lit statement ============ -->
-    <section class="statement" id="statement">
-      <div class="container">
-        <p class="statement-text" id="statement-text" data-i18n="statement">Titanium on the outside. Galaxy AI on the inside. A phone that sees, thinks and creates like nothing before it.</p>
-      </div>
-    </section>
-
-    <!-- ============ Camera (sticky zoom) ============ -->
-    <section class="camera" id="camera">
-      <div class="camera-sticky">
-        <div class="camera-media">
-          <img src="images/s24u-camera.jpg" alt="Galaxy S24 Ultra camera system" id="cam-img" loading="lazy" />
-        </div>
-        <div class="camera-overlay">
-          <p class="eyebrow" data-i18n="cam.eyebrow">Camera</p>
-          <h2 class="big-title" data-i18n-html="cam.title">Zoom in.<br />Way in.</h2>
-          <div class="zoom-readout"><span id="zoom-num">1</span><small>×</small></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section camera-info">
-      <div class="container">
-        <p class="lead reveal" data-i18n-html="cam.lead">A <strong>200MP</strong> main sensor, a new <strong>50MP 5x optical</strong> telephoto and the AI-powered ProVisual Engine. From galaxies to faces across the stadium — every detail, sharp.</p>
-        <div class="stats">
-          <div class="stat reveal"><span class="stat-num" data-count="200" data-suffix="MP">200MP</span><span class="stat-label" data-i18n="cam.s1">Wide camera</span></div>
-          <div class="stat reveal"><span class="stat-num" data-count="100" data-suffix="×">100×</span><span class="stat-label" data-i18n="cam.s2">Space Zoom</span></div>
-          <div class="stat reveal"><span class="stat-num" data-count="5" data-suffix="×">5×</span><span class="stat-label" data-i18n="cam.s3">50MP optical zoom</span></div>
-          <div class="stat reveal"><span class="stat-num">8K</span><span class="stat-label" data-i18n="cam.s4">Video recording</span></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ Galaxy AI bento ============ -->
-    <section class="section ai" id="ai">
-      <div class="container">
-        <p class="eyebrow reveal" data-i18n="ai.eyebrow">Galaxy AI</p>
-        <h2 class="section-title reveal" data-i18n-html="ai.title">Your phone just got<br /><span class="ai-text">a lot smarter.</span></h2>
+        <p class="eyebrow reveal">Capabilities</p>
+        <h2 class="section-title reveal">Everything the agent does,<br />engineered for the terminal.</h2>
 
         <div class="bento">
-          <article class="tile tile-wide reveal">
-            <div class="tile-copy">
-              <h3 data-i18n="ai.c1t">Circle to Search with Google</h3>
-              <p data-i18n="ai.c1d">Circle, highlight or scribble on anything on your screen to search it — without switching apps.</p>
-            </div>
-            <div class="circle-demo" aria-hidden="true">
-              <div class="cd-card"><div class="cd-img"></div><div class="cd-line"></div><div class="cd-line short"></div></div>
-              <svg class="cd-ring" viewBox="0 0 200 140"><path d="M100 18c48 0 82 22 82 52s-34 52-82 52S18 100 18 70 52 18 106 20"/></svg>
-            </div>
+          <article class="card reveal">
+            <div class="card-icon">⚡</div>
+            <h3>4 Execution Modes</h3>
+            <p>Cycle cleanly between <code>default</code>, <code>accept-edits</code>, <code>auto</code>, and <code>plan</code> with <kbd>Shift</kbd>+<kbd>Tab</kbd> or launch directly with <code>--mode</code>.</p>
           </article>
 
-          <article class="tile reveal">
-            <h3 data-i18n="ai.c2t">Live Translate</h3>
-            <p data-i18n="ai.c2d">Two-way, real-time voice translation of your calls.</p>
-            <div class="translate-demo" aria-hidden="true"><span id="translate-word">Hello</span></div>
+          <article class="card reveal">
+            <div class="card-icon">🛡️</div>
+            <h3>OS Terminal Sandbox</h3>
+            <p>Contain shell commands inside OS isolation rings (<code>enableTerminalSandbox</code>). Auto mode runs safe commands silently and prompts on irreversible actions.</p>
           </article>
 
-          <article class="tile reveal">
-            <h3 data-i18n="ai.c3t">Generative Edit</h3>
-            <p data-i18n="ai.c3d">Move, remove or resize objects. AI fills in the rest.</p>
-            <div class="edit-demo" aria-hidden="true"><div class="ed-obj"></div></div>
+          <article class="card reveal">
+            <div class="card-icon">🧠</div>
+            <h3>Orchestrator &amp; Effort</h3>
+            <p>Pair a deep planner with a fast executor like <strong>Gemini 4 Hydrogen</strong> via <code>/model</code>, and tune reasoning depth per task with <code>/effort</code>.</p>
           </article>
 
-          <article class="tile reveal">
-            <h3 data-i18n="ai.c4t">Note Assist</h3>
-            <p data-i18n="ai.c4d">Auto-format, summarize and translate your notes in a tap.</p>
+          <article class="card reveal">
+            <div class="card-icon">🐝</div>
+            <h3>Subagents &amp; Swarms</h3>
+            <p>Spawn background subagents (<code>/agents</code>) or coordinate a full worker swarm on a live message board (<code>/swarm</code>, <kbd>Alt</kbd>+<kbd>S</kbd>).</p>
           </article>
 
-          <article class="tile reveal">
-            <h3 data-i18n="ai.c5t">Interpreter</h3>
-            <p data-i18n="ai.c5d">Split-screen conversations in another language — even offline.</p>
+          <article class="card reveal">
+            <div class="card-icon">🤖</div>
+            <h3>Headless &amp; Scripting</h3>
+            <p>Run one-shot prompts with <code>agy -p</code>, enforce structured output via <code>--json-schema</code>, stream events with <code>stream-json</code>, or serve <code>agy acp</code>.</p>
           </article>
 
-          <article class="tile reveal">
-            <h3 data-i18n="ai.c6t">Chat Assist</h3>
-            <p data-i18n="ai.c6d">The right tone for every message, every time.</p>
+          <article class="card reveal">
+            <div class="card-icon">🔌</div>
+            <h3>MCP, Skills &amp; Hooks</h3>
+            <p>Extend capabilities with <code>SKILL.md</code> skills, persistent <code>GEMINI.md</code> rules, Model Context Protocol servers (<code>agy mcp</code>), and JSON lifecycle hooks.</p>
+          </article>
+
+          <article class="card reveal">
+            <div class="card-icon">🌐</div>
+            <h3>Remote Control &amp; SSH</h3>
+            <p>Keep an always-on daemon with <code>agy remote-control start</code>, drive sessions from any browser, or stream your local mic over SSH via <code>agy mic-serve</code>.</p>
+          </article>
+
+          <article class="card reveal">
+            <div class="card-icon">⏪</div>
+            <h3>Time Travel &amp; Context</h3>
+            <p>Interrupt mid-turn with <kbd>Esc</kbd>, roll back history and edits with <code>/rewind</code>, checkpoint context via <code>/compact</code>, or branch ideas with <code>/fork</code>.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- ============ Performance ============ -->
-    <section class="section perf" id="performance">
-      <div class="container center">
-        <div class="chip reveal" aria-hidden="true">
-          <div class="chip-inner">
-            <span class="chip-brand">Snapdragon</span>
-            <span class="chip-model">8 Gen 3</span>
-            <span class="chip-for">for Galaxy</span>
+    <!-- ============ How It Works ============ -->
+    <section class="section section-alt" id="how-it-works">
+      <div class="container">
+        <p class="eyebrow reveal">Architecture</p>
+        <h2 class="section-title reveal">How Antigravity CLI works<br />under the hood.</h2>
+        <p class="lead reveal">
+          Every turn runs inside a structured agent harness that loads your workspace context, plans safely, executes inside permission boundaries, and verifies its own output.
+        </p>
+
+        <div class="pipeline">
+          <div class="pipe-step reveal">
+            <div class="pipe-num">01</div>
+            <h3>Context &amp; Rule Ingestion</h3>
+            <p>On startup, <code>agy</code> reads <code>~/.gemini/antigravity-cli/settings.json</code>, discovers <code>GEMINI.md</code> or <code>AGENTS.md</code> at your workspace root, and indexes local/global <code>SKILL.md</code> skills and MCP tools.</p>
+            <div class="pipe-tags">
+              <span>settings.json</span><span>GEMINI.md</span><span>SKILL.md</span><span>MCP</span>
+            </div>
+          </div>
+
+          <div class="pipe-step reveal">
+            <div class="pipe-num">02</div>
+            <h3>Reasoning &amp; Planning</h3>
+            <p>Before editing, the agent inspects files using read-only search and file tools. In <code>plan</code> mode or with <code>/plan</code>, it drafts an Implementation Plan artifact—or interviews you first with <code>/grill-me</code>.</p>
+            <div class="pipe-tags">
+              <span>/plan</span><span>/grill-me</span><span>@mentions</span><span>/effort</span>
+            </div>
+          </div>
+
+          <div class="pipe-step reveal">
+            <div class="pipe-num">03</div>
+            <h3>Sandboxed Tool Execution</h3>
+            <p>File writes and terminal commands pass through your <code>toolPermission</code> policy and OS sandbox. In <code>auto</code> mode, workspace edits and sandboxed commands run seamlessly while risky out-of-sandbox calls ask first.</p>
+            <div class="pipe-tags">
+              <span>auto mode</span><span>OS sandbox</span><span>allow/deny rules</span>
+            </div>
+          </div>
+
+          <div class="pipe-step reveal">
+            <div class="pipe-num">04</div>
+            <h3>Verification &amp; Recovery</h3>
+            <p>The agent runs your test suite or build scripts to verify changes in a closed loop. Need to steer? Press <kbd>Esc</kbd> to halt, run <code>/diff</code> to inspect changes, or <code>/rewind</code> to roll back cleanly.</p>
+            <div class="pipe-tags">
+              <span>Test loops</span><span>/diff</span><span>/rewind</span><span>/compact</span>
+            </div>
           </div>
         </div>
-        <p class="eyebrow reveal" data-i18n="perf.eyebrow">Performance</p>
-        <h2 class="section-title reveal" data-i18n-html="perf.title">The fastest Galaxy.<br /><span class="gold-text">Ever.</span></h2>
-        <p class="lead lead-center reveal" data-i18n="perf.lead">Snapdragon® 8 Gen 3 for Galaxy powers on-device AI, console-level ray-traced gaming and all-day battery — kept cool by a vapor chamber 1.9× larger.</p>
-        <div class="stats">
-          <div class="stat reveal"><span class="stat-num" data-count="1.9" data-decimals="1" data-suffix="×">1.9×</span><span class="stat-label" data-i18n="perf.s1">Larger vapor chamber</span></div>
-          <div class="stat reveal"><span class="stat-num" data-count="5000" data-suffix="">5000</span><span class="stat-label" data-i18n="perf.s2">mAh battery</span></div>
-          <div class="stat reveal"><span class="stat-num" data-count="45" data-suffix="W">45W</span><span class="stat-label" data-i18n="perf.s3">Super Fast Charging</span></div>
-          <div class="stat reveal"><span class="stat-num" data-count="7" data-suffix="">7</span><span class="stat-label" data-i18n="perf.s4">Years of OS updates</span></div>
-        </div>
       </div>
     </section>
 
-    <!-- ============ S Pen split ============ -->
-    <section class="section split">
-      <div class="container split-grid">
-        <div class="split-media reveal">
-          <img src="images/s24u-spen.jpg" alt="Galaxy S24 Ultra with S Pen" loading="lazy" />
-        </div>
-        <div class="split-copy reveal">
-          <p class="eyebrow" data-i18n="spen.eyebrow">S Pen</p>
-          <h2 class="section-title" data-i18n-html="spen.title">The pen is<br />mightier.</h2>
-          <p class="lead" data-i18n="spen.lead">Built right in. Sketch, take notes, sign documents and Circle to Search with pixel-perfect precision.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ Display split ============ -->
-    <section class="section split">
-      <div class="container split-grid reverse">
-        <div class="split-media reveal">
-          <img src="images/s24u-display.jpg" alt="Galaxy S24 Ultra anti-reflective display" loading="lazy" />
-        </div>
-        <div class="split-copy reveal">
-          <p class="eyebrow" data-i18n="disp.eyebrow">Display</p>
-          <h2 class="section-title" data-i18n-html="disp.title">Brilliant<br />in any light.</h2>
-          <p class="lead" data-i18n="disp.lead">A flat 6.8″ QHD+ Dynamic AMOLED 2X with Corning® Gorilla® Armor cuts reflections by up to 75%. Up to 2,600 nits, 1–120Hz adaptive.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ Colors (light section) ============ -->
-    <section class="section colors" id="design">
-      <div class="container center">
-        <p class="eyebrow eyebrow-dark reveal" data-i18n="col.eyebrow">Design</p>
-        <h2 class="section-title reveal" data-i18n-html="col.title">Forged in titanium.<br />Four finishes.</h2>
-        <div class="color-stage reveal">
-          <img
-            id="color-img"
-            src="https://images.samsung.com/is/image/samsung/p6pim/ps/2401/gallery/ps-galaxy-s24-s928-sm-s928bztcmec-539413217?$1164_776_PNG$"
-            alt="Galaxy S24 Ultra in Titanium"
-            loading="lazy"
-            onerror="this.onerror=null;this.src='images/s24u-titanium.jpg';this.classList.add('fallback')"
-          />
-        </div>
-        <div class="swatches reveal" role="radiogroup" aria-label="Color">
-          <button class="sw active" data-color="gray" style="--c:#8f8b85" aria-label="Titanium Gray"></button>
-          <button class="sw" data-color="black" style="--c:#2c2c2e" aria-label="Titanium Black"></button>
-          <button class="sw" data-color="violet" style="--c:#5e5770" aria-label="Titanium Violet"></button>
-          <button class="sw" data-color="yellow" style="--c:#e6d6a6" aria-label="Titanium Yellow"></button>
-        </div>
-        <p class="color-name" id="color-name" data-i18n="col.gray">Titanium Gray</p>
-      </div>
-    </section>
-
-    <!-- ============ Specs ============ -->
-    <section class="section specs" id="specs">
+    <!-- ============ Execution Modes Interactive ============ -->
+    <section class="section" id="modes">
       <div class="container">
-        <h2 class="section-title reveal" data-i18n="spec.title">Tech specs.</h2>
-        <dl class="spec-list">
-          <div class="spec reveal"><dt data-i18n="spec.display">Display</dt><dd data-i18n="spec.displayV">6.8″ QHD+ Dynamic AMOLED 2X, 1–120Hz, 2,600 nits peak, Gorilla® Armor</dd></div>
-          <div class="spec reveal"><dt data-i18n="spec.chip">Processor</dt><dd>Snapdragon® 8 Gen 3 for Galaxy</dd></div>
-          <div class="spec reveal"><dt data-i18n="spec.rear">Rear cameras</dt><dd data-i18n="spec.rearV">200MP wide · 50MP 5× telephoto · 10MP 3× telephoto · 12MP ultra-wide</dd></div>
-          <div class="spec reveal"><dt data-i18n="spec.front">Front camera</dt><dd>12MP</dd></div>
-          <div class="spec reveal"><dt data-i18n="spec.mem">Memory &amp; storage</dt><dd data-i18n="spec.memV">12GB RAM · 256GB / 512GB / 1TB</dd></div>
-          <div class="spec reveal"><dt data-i18n="spec.bat">Battery</dt><dd data-i18n="spec.batV">5,000mAh · 45W wired · wireless charging</dd></div>
-          <div class="spec reveal"><dt data-i18n="spec.dur">Durability</dt><dd data-i18n="spec.durV">Titanium frame · IP68 water &amp; dust resistance</dd></div>
-          <div class="spec reveal"><dt data-i18n="spec.os">Software</dt><dd data-i18n="spec.osV">Android 14 · One UI 6.1 · 7 years of OS &amp; security updates</dd></div>
-          <div class="spec reveal"><dt data-i18n="spec.size">Size &amp; weight</dt><dd data-i18n="spec.sizeV">162.3 × 79 × 8.6 mm · 232 g</dd></div>
-        </dl>
+        <p class="eyebrow reveal">Control &amp; Safety</p>
+        <h2 class="section-title reveal">Four execution modes.<br />Press <kbd>Shift</kbd>+<kbd>Tab</kbd> to switch.</h2>
+
+        <div class="modes-layout reveal">
+          <div class="mode-selector" role="tablist" aria-label="Execution modes">
+            <button class="mode-btn active" data-mode="auto" role="tab" aria-selected="true">
+              <span class="mode-name">auto</span>
+              <span class="mode-tag">Recommended</span>
+            </button>
+            <button class="mode-btn" data-mode="accept-edits" role="tab" aria-selected="false">
+              <span class="mode-name">accept-edits</span>
+              <span class="mode-tag">Fast coding</span>
+            </button>
+            <button class="mode-btn" data-mode="plan" role="tab" aria-selected="false">
+              <span class="mode-name">plan</span>
+              <span class="mode-tag">Read-only design</span>
+            </button>
+            <button class="mode-btn" data-mode="default" role="tab" aria-selected="false">
+              <span class="mode-name">default</span>
+              <span class="mode-tag">Full review</span>
+            </button>
+          </div>
+
+          <div class="mode-detail" id="mode-detail">
+            <!-- Populated by app.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Interactive Command & Shortcut Reference ============ -->
+    <section class="section section-alt" id="commands">
+      <div class="container">
+        <p class="eyebrow reveal">Reference</p>
+        <h2 class="section-title reveal">Commands, flags &amp; shortcuts.</h2>
+
+        <div class="ref-controls reveal">
+          <div class="ref-tabs" role="tablist" aria-label="Reference categories">
+            <button class="ref-tab active" data-ref="slash" role="tab" aria-selected="true">Slash Commands (<code>/</code>)</button>
+            <button class="ref-tab" data-ref="keys" role="tab" aria-selected="false">Keybindings</button>
+            <button class="ref-tab" data-ref="flags" role="tab" aria-selected="false">CLI Flags &amp; Subcommands</button>
+          </div>
+
+          <div class="ref-search-wrap">
+            <input type="search" id="ref-search" class="ref-search" placeholder="Filter commands, e.g. plan, rewind, json, Shift..." aria-label="Filter reference table" />
+          </div>
+        </div>
+
+        <div class="ref-filter-pills reveal" id="ref-pills">
+          <button class="filter-pill active" data-cat="all">All</button>
+          <button class="filter-pill" data-cat="Planning & Reasoning">Planning &amp; Reasoning</button>
+          <button class="filter-pill" data-cat="Conversations">Conversations</button>
+          <button class="filter-pill" data-cat="Tools & Tasks">Tools &amp; Tasks</button>
+          <button class="filter-pill" data-cat="Config & Utilities">Config &amp; Utilities</button>
+        </div>
+
+        <div class="ref-table-wrap reveal">
+          <table class="ref-table" id="ref-table">
+            <thead>
+              <tr id="ref-thead-row">
+                <th>Command</th>
+                <th>Category</th>
+                <th>Purpose</th>
+              </tr>
+            </thead>
+            <tbody id="ref-tbody">
+              <!-- Populated by app.js -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Best Practices: How to Use It Perfectly ============ -->
+    <section class="section" id="mastery">
+      <div class="container">
+        <p class="eyebrow reveal">Mastery Playbook</p>
+        <h2 class="section-title reveal">How to use <code>agy</code> perfectly.</h2>
+        <p class="lead reveal">
+          Six battle-tested workflows from the official Antigravity CLI best practices to maximize speed without sacrificing control.
+        </p>
+
+        <div class="playbook">
+          <article class="play-card reveal">
+            <div class="play-head">
+              <span class="play-badge">01 · Highest Impact</span>
+              <h3>Always give it a verification loop</h3>
+            </div>
+            <p>Agents are exponentially more accurate when they can run a local test suite, linter, or build script and iterate on failures automatically.</p>
+            <div class="code-snippet">
+              <code>&gt; Implement rate limiting in auth.py. Run pytest afterward and fix any failures.</code>
+              <button class="copy-btn" data-copy="Implement rate limiting in auth.py. Run pytest afterward and fix any failures.">Copy</button>
+            </div>
+          </article>
+
+          <article class="play-card reveal">
+            <div class="play-head">
+              <span class="play-badge">02 · Complex Tasks</span>
+              <h3>Explore → Plan → Execute</h3>
+            </div>
+            <p>Never jump straight into edits on unfamiliar code. Use <code>/plan</code> to inspect the architecture and approve a file-by-file plan first—or run <code>/grill-me</code> to resolve ambiguities up front.</p>
+            <div class="code-snippet">
+              <code>&gt; /plan Add OAuth2 PKCE support to our router without breaking existing sessions</code>
+              <button class="copy-btn" data-copy="/plan Add OAuth2 PKCE support to our router without breaking existing sessions">Copy</button>
+            </div>
+          </article>
+
+          <article class="play-card reveal">
+            <div class="play-head">
+              <span class="play-badge">03 · Precision Context</span>
+              <h3>Target with <code>@</code> and paste with <kbd>Ctrl</kbd>+<kbd>V</kbd></h3>
+            </div>
+            <p>Type <code>@</code> to autocomplete exact file or folder paths so the agent skips broad searches. Debugging a UI bug? Copy a screenshot and press <kbd>Ctrl</kbd>+<kbd>V</kbd> directly into the prompt.</p>
+            <div class="code-snippet">
+              <code>&gt; Fix the overflow on mobile in @src/styles/nav.css and @src/components/Header.tsx</code>
+              <button class="copy-btn" data-copy="Fix the overflow on mobile in @src/styles/nav.css and @src/components/Header.tsx">Copy</button>
+            </div>
+          </article>
+
+          <article class="play-card reveal">
+            <div class="play-head">
+              <span class="play-badge">04 · Persistent Memory</span>
+              <h3>Commit a <code>GEMINI.md</code> or <code>AGENTS.md</code></h3>
+            </div>
+            <p>Place a <code>GEMINI.md</code> at your repo root documenting your build commands, code style, and gotchas. <code>agy</code> reads it automatically on every startup. Use <code>/learn</code> to turn corrections into rules.</p>
+            <div class="code-snippet">
+              <code>&gt; /learn Always run npm run lint before committing TypeScript changes</code>
+              <button class="copy-btn" data-copy="/learn Always run npm run lint before committing TypeScript changes">Copy</button>
+            </div>
+          </article>
+
+          <article class="play-card reveal">
+            <div class="play-head">
+              <span class="play-badge">05 · Session Hygiene</span>
+              <h3>Interrupt, Rewind, Compact &amp; Fork</h3>
+            </div>
+            <p>See the agent heading the wrong way? Press <kbd>Esc</kbd> immediately. Bad edit? Run <code>/rewind</code>. Long thread? Run <code>/compact</code> between milestones. Want to test a risky idea? <code>/fork</code> it.</p>
+            <div class="code-snippet">
+              <code>&gt; /compact Refactor complete; next step is adding integration tests</code>
+              <button class="copy-btn" data-copy="/compact Refactor complete; next step is adding integration tests">Copy</button>
+            </div>
+          </article>
+
+          <article class="play-card reveal">
+            <div class="play-head">
+              <span class="play-badge">06 · Automation</span>
+              <h3>Script with <code>-p</code> &amp; fan out with <code>/swarm</code></h3>
+            </div>
+            <p>Use headless mode (<code>agy -p</code>) in Git hooks and CI pipelines, or spawn a coordinated team of workers with <code>/swarm</code> for multi-module sweeps.</p>
+            <div class="code-snippet">
+              <code>$ git diff --staged | agy -p "Draft a conventional commit message"</code>
+              <button class="copy-btn" data-copy='git diff --staged | agy -p "Draft a conventional commit message"'>Copy</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Configuration (settings.json) ============ -->
+    <section class="section section-alt" id="config">
+      <div class="container">
+        <p class="eyebrow reveal">Configuration</p>
+        <h2 class="section-title reveal">Dial in <code>settings.json</code>.</h2>
+        <p class="lead reveal">
+          Located at <code>~/.gemini/antigravity-cli/settings.json</code> (or edit live via <code>/config</code>). Pick a preset below to inspect a production-ready setup.
+        </p>
+
+        <div class="config-grid reveal">
+          <div class="config-left">
+            <div class="preset-bar" role="tablist" aria-label="Configuration presets">
+              <button class="preset-btn active" data-preset="balanced" role="tab" aria-selected="true">Balanced Auto</button>
+              <button class="preset-btn" data-preset="strict" role="tab" aria-selected="false">Strict Security</button>
+              <button class="preset-btn" data-preset="power" role="tab" aria-selected="false">Vim &amp; Power User</button>
+            </div>
+
+            <div class="json-box">
+              <div class="json-head">
+                <span>~/.gemini/antigravity-cli/settings.json</span>
+                <button class="copy-btn" id="copy-json-btn">Copy JSON</button>
+              </div>
+              <pre><code id="json-preview"></code></pre>
+            </div>
+          </div>
+
+          <div class="config-right">
+            <dl class="spec-list">
+              <div class="spec"><dt><code>agentMode</code></dt><dd>Startup mode: <code>auto</code>, <code>accept-edits</code>, <code>plan</code>, or <code>""</code> (default).</dd></div>
+              <div class="spec"><dt><code>toolPermission</code></dt><dd><code>request-review</code>, <code>proceed-in-sandbox</code>, <code>always-proceed</code>, or <code>strict</code>.</dd></div>
+              <div class="spec"><dt><code>enableTerminalSandbox</code></dt><dd>Isolates agent-launched shell commands inside OS containment rings.</dd></div>
+              <div class="spec"><dt><code>colorScheme</code></dt><dd><code>tokyo night</code>, <code>dark</code>, <code>light</code>, <code>adaptive</code>, or <code>terminal</code>.</dd></div>
+              <div class="spec"><dt><code>usageIndicators</code></dt><dd>Show live <code>"context"</code>, <code>"quota"</code>, and <code>"reset"</code> counters around the prompt.</dd></div>
+              <div class="spec"><dt><code>editorMode</code></dt><dd>Set to <code>"vim"</code> for modal prompt editing (pair with <code>vimInsertFirst</code>).</dd></div>
+              <div class="spec"><dt><code>queuedMessages</code></dt><dd><code>"queue"</code> (wait for turn end) or <code>"send-immediately"</code> (inject mid-turn).</dd></div>
+            </dl>
+          </div>
+        </div>
       </div>
     </section>
 
     <!-- ============ Final CTA ============ -->
     <section class="section final">
       <div class="container center">
-        <h2 class="hero-title titanium-text reveal" data-i18n-html="final.title">Epic,<br />just like that.</h2>
-        <a href="#top" class="pill reveal" data-i18n="final.cta">Back to top</a>
+        <h2 class="hero-title reveal">Ship faster.<br /><span class="gradient-text">Stay in control.</span></h2>
+        <p class="lead lead-center reveal">Launch <code>agy</code> in any repo, run <code>/plan</code> or <code>/help</code>, and let your terminal do the heavy lifting.</p>
+        <div class="hero-ctas center-ctas reveal">
+          <a href="#top" class="pill">Back to top</a>
+          <a href="https://antigravity.google/docs/cli/best-practices" target="_blank" rel="noopener" class="link-arrow">Read full best practices</a>
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="footer">
-    <div class="container">
-      <p data-i18n="footer.note">Fan-made showcase. Not affiliated with Samsung. Galaxy, S Pen and Galaxy AI are trademarks of Samsung Electronics.</p>
+    <div class="container footer-inner">
+      <p>Antigravity CLI (<code>agy</code>) Interactive Guide &amp; Reference.</p>
       <p class="credits">
-        <span data-i18n="footer.photos">Photos:</span>
-        <a href="https://commons.wikimedia.org/wiki/File:Samsung_Galaxy_S24_Ultra_with_dark_Background.jpg" target="_blank" rel="noopener">Simon Waldherr</a>,
-        <a href="https://commons.wikimedia.org/wiki/File:Samsung_S24_Ultra_Phone.png" target="_blank" rel="noopener">FarihF10</a>,
-        <a href="https://commons.wikimedia.org/wiki/File:Samsung-Galaxy-S24-Ultra-Front.jpg" target="_blank" rel="noopener">TGspot</a>
-        — Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. <span data-i18n="footer.render">Product render © Samsung.</span>
+        Built from the official
+        <a href="https://antigravity.google/docs/cli/reference" target="_blank" rel="noopener">CLI Reference</a>,
+        <a href="https://antigravity.google/docs/cli/best-practices" target="_blank" rel="noopener">Best Practices</a>, and
+        <a href="https://antigravity.google/docs/features" target="_blank" rel="noopener">Features</a> documentation.
       </p>
     </div>
   </footer>
